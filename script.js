@@ -80,14 +80,41 @@ const getCountryAndNeighbor = function (country) {
 
 // getCountryAndNeighbor('United States');
 
-/////////////////////////////// Our First Fetch Call: Promises...
+/////////////////////////////// Our First Fetch Call: Promise...
 
-const request = fetch(
-  `https://api.restcountries.com/countries/v5/names.common/Portugal`,
-  {
+// const getCountryData = function (country) {
+//   const request = fetch(
+//     `https://api.restcountries.com/countries/v5/names.common/${country}`,
+//     {
+//       headers: {
+//         Authorization: 'Bearer rc_live_46126ba1fe7d45c7a496a5a78c02dd84',
+//       },
+//     },
+//   )
+//     .then(function (response) {
+//       console.log(response);
+//       return response.json();
+//     })
+//     .then(function (data) {
+//       data = data.data.objects;
+//       console.log(data);
+//       renderCountry(data[0]);
+//     });
+// };
+
+const getCountryData = function (country) {
+  fetch(`https://api.restcountries.com/countries/v5/names.common/${country}`, {
     headers: {
       Authorization: 'Bearer rc_live_46126ba1fe7d45c7a496a5a78c02dd84',
     },
-  },
-);
-console.log(request);
+  })
+    .then(response => {
+      response.json();
+    })
+    .then(data => {
+      data = data.data.objects;
+      renderCountry(data[0]);
+    });
+};
+
+getCountryData('Portugal');
