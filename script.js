@@ -103,18 +103,37 @@ const getCountryAndNeighbor = function (country) {
 // };
 
 const getCountryData = function (country) {
+  // Country 1
   fetch(`https://api.restcountries.com/countries/v5/names.common/${country}`, {
     headers: {
       Authorization: 'Bearer rc_live_46126ba1fe7d45c7a496a5a78c02dd84',
     },
   })
     .then(response => {
-      response.json();
+      return response.json();
     })
     .then(data => {
       data = data.data.objects;
       renderCountry(data[0]);
+      const neighbour = data[0].borders?.[0];
+
+      // Country 2
+      return fetch(
+        `https://api.restcountries.com/countries/v5/codes.alpha_3/${neighbour}`,
+        {
+          headers: {
+            Authorization: 'Bearer rc_live_46126ba1fe7d45c7a496a5a78c02dd84',
+          },
+        },
+      );
+    })
+    .then(response => {
+      return response.json();
+    })
+    .then(data => {
+      data = data.data.objects;
+      renderCountry(data[0], 'neighbour');
     });
 };
 
-getCountryData('Portugal');
+getCountryData('Brazil');
