@@ -9,8 +9,9 @@ const countriesContainer = document.querySelector('.countries');
 // NEW REVERSE GEOCODING API URL (use instead of the URL shown in videos):
 // https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}
 
-/////////////////////////////// Our First AJAX Call: XMLHttpRequest...
+///////////////////////
 
+// Country Rendering
 const renderCountry = function (data, className = '') {
   const html = `
     <article class="country ${className}">
@@ -28,8 +29,14 @@ const renderCountry = function (data, className = '') {
   `;
 
   countriesContainer.insertAdjacentHTML('beforeend', html);
-  countriesContainer.style.opacity = 1;
 };
+
+// Error Handling
+const renderError = function (msg) {
+  countriesContainer.insertAdjacentText('beforeend', msg);
+};
+
+/////////////////////////////// Our First AJAX Call: XMLHttpRequest...
 
 const getCountryAndNeighbor = function (country) {
   // AJAX call country 1
@@ -133,7 +140,16 @@ const getCountryData = function (country) {
     .then(data => {
       data = data.data.objects;
       renderCountry(data[0], 'neighbour');
+    })
+    .catch(err => {
+      console.error(`${err} 💥💥💥`);
+      renderError(`Something went wrong 💥💥 ${err.message}. Try again!`);
+    })
+    .finally(() => {
+      countriesContainer.style.opacity = 1;
     });
 };
 
-getCountryData('Brazil');
+btn.addEventListener('click', function () {
+  getCountryData('Portugal');
+});
