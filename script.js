@@ -9,7 +9,7 @@ const countriesContainer = document.querySelector('.countries');
 // NEW REVERSE GEOCODING API URL (use instead of the URL shown in videos):
 // https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}
 
-///////////////////////////////////////
+/////////////////////////////// Our First AJAX Call: XMLHttpRequest...
 
 const renderCountry = function (data, className = '') {
   const html = `
@@ -33,18 +33,18 @@ const renderCountry = function (data, className = '') {
 
 const getCountryAndNeighbor = function (country) {
   // AJAX call country 1
-  const request = new XMLHttpRequest();
-  request.open(
+  const requestXML = new XMLHttpRequest();
+  requestXML.open(
     'GET',
     `https://api.restcountries.com/countries/v5/names.common/${country}`,
   );
-  request.setRequestHeader(
+  requestXML.setRequestHeader(
     'Authorization',
     'Bearer rc_live_46126ba1fe7d45c7a496a5a78c02dd84',
   );
-  request.send();
+  requestXML.send();
 
-  request.addEventListener('load', function () {
+  requestXML.addEventListener('load', function () {
     let data = JSON.parse(this.responseText);
     data = data.data.objects[0];
     console.log(data);
@@ -56,18 +56,18 @@ const getCountryAndNeighbor = function (country) {
     const neighbour = data.borders?.[0];
 
     // AJAX call country 2
-    const request2 = new XMLHttpRequest();
-    request2.open(
+    const requestXML2 = new XMLHttpRequest();
+    requestXML2.open(
       'GET',
       `https://api.restcountries.com/countries/v5/codes.alpha_3/${neighbour}`,
     );
-    request2.setRequestHeader(
+    requestXML2.setRequestHeader(
       'Authorization',
       'Bearer rc_live_46126ba1fe7d45c7a496a5a78c02dd84',
     );
-    request2.send();
+    requestXML2.send();
 
-    request2.addEventListener('load', function () {
+    requestXML2.addEventListener('load', function () {
       let data2 = JSON.parse(this.responseText);
       data2 = data2.data.objects[0];
       console.log(data2);
@@ -78,4 +78,16 @@ const getCountryAndNeighbor = function (country) {
   });
 };
 
-getCountryAndNeighbor('United States');
+// getCountryAndNeighbor('United States');
+
+/////////////////////////////// Our First Fetch Call: Promises...
+
+const request = fetch(
+  `https://api.restcountries.com/countries/v5/names.common/Portugal`,
+  {
+    headers: {
+      Authorization: 'Bearer rc_live_46126ba1fe7d45c7a496a5a78c02dd84',
+    },
+  },
+);
+console.log(request);
